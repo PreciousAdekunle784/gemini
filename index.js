@@ -58,6 +58,20 @@ app.post('/api/gemini', async (req, res) => {
         res.status(statusCode).json({ error: message });
     }
 });
+//
+// 1. Ensure you have the CORS and JSON middleware
+app.use(cors());
+app.use(express.json());
+
+// 2. Your API endpoint...
+app.post('/api/gemini', async (req, res) => { /* ... */ });
+
+// 3. THIS IS MANDATORY FOR VERCEL
+module.exports = app;
+
+// 4. Local testing port
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
